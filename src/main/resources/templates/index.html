@@ -19,10 +19,7 @@
         <div class="col-sm-6 col-lg-3" th:each="postre : ${postres}"><div class="dessert-card h-100"><div class="dessert-icon">🍰</div><div class="p-3"><span class="small text-muted" th:text="${postre.categoria.nombre}">Categoría</span><h5 th:text="${postre.nombre}">Postre</h5><strong class="price" th:text="${#numbers.formatCurrency(postre.precio)}">₡0</strong></div></div></div>
     </div>
     <div class="empty-state" th:if="${postres.isEmpty()}">Importe el SQL de ejemplo para ver los postres del catálogo.</div>
-    <section class="row g-4 align-items-center mt-5">
-        <div class="col-lg-5"><h2>Un poquito de inspiración</h2><p>La repostería combina paciencia, creatividad y buenos ingredientes.</p><p><strong>Horario:</strong> Lunes a sábado, 9:00 a. m. – 6:00 p. m.</p><p><strong>Ubicación:</strong> San José, Costa Rica.</p></div>
-        <div class="col-lg-7"><div class="ratio ratio-16x9 rounded-4 overflow-hidden"><iframe src="https://www.youtube.com/embed?listType=search&list=decoracion%20de%20pasteles%20reposteria" title="Videos de repostería" allowfullscreen loading="lazy"></iframe></div></div>
-    </section>
+
 </main>
 </body>
 </html>

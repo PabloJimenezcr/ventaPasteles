@@ -1,5 +1,7 @@
 package com.pablo.dulceantojo.domain;
 
+
+import jakarta.validation.constraints.NotNull;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
