@@ -1,0 +1,3 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: base('Reporte de ventas', ~{::main})}">
+<body><main><span class="eyebrow">ADMINISTRACIÓN</span><h1>Ventas por postre</h1><p class="text-muted">Unidades y monto vendido por cada producto.</p><div class="table-responsive"><table class="table table-hover"><thead><tr><th>Postre</th><th>Unidades vendidas</th><th>Monto total</th></tr></thead><tbody><tr th:each="r : ${reporte}"><td th:text="${r.nombre}"></td><td th:text="${r.unidadesVendidas}"></td><td th:text="${#numbers.formatCurrency(r.montoTotal)}"></td></tr></tbody></table></div><p class="text-muted" th:if="${reporte.isEmpty()}">Todavía no hay ventas registradas.</p></main></body></html>

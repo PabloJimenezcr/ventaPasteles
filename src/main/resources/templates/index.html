@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: base('Inicio', ~{::main})}">
+<body>
+<main>
+    <section class="hero-home p-4 p-md-5 rounded-4 mb-4">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="eyebrow">PASTELERÍA ARTESANAL</span>
+                <h1 class="display-4 fw-bold mt-2">Un antojo dulce siempre mejora el día.</h1>
+                <p class="lead">Preparamos postres frescos para tus celebraciones y momentos especiales.</p>
+                <a class="btn btn-pink btn-lg" th:href="@{/postres/catalogo}">Ver catálogo</a>
+            </div>
+            <div class="col-lg-5"><div class="promo-card"><span class="promo-label">PROMOCIÓN DEL MES</span><div class="promo-dessert">🎂</div><h3>Paquete cumpleaños</h3><p>Torta especial para compartir con quienes más quieres.</p><a th:href="@{/postres/catalogo}" class="btn btn-outline-dark">Conocer postres</a></div></div>
+        </div>
+    </section>
+    <div class="alert alert-success" th:if="${param.logout}">Sesión cerrada correctamente.</div>
+    <div class="section-heading"><div><span class="eyebrow">HECHOS EN CASA</span><h2>Algunos favoritos</h2></div><a th:href="@{/postres/catalogo}">Ver todos</a></div>
+    <div class="row g-3" th:if="${!postres.isEmpty()}">
+        <div class="col-sm-6 col-lg-3" th:each="postre : ${postres}"><div class="dessert-card h-100"><div class="dessert-icon">🍰</div><div class="p-3"><span class="small text-muted" th:text="${postre.categoria.nombre}">Categoría</span><h5 th:text="${postre.nombre}">Postre</h5><strong class="price" th:text="${#numbers.formatCurrency(postre.precio)}">₡0</strong></div></div></div>
+    </div>
+    <div class="empty-state" th:if="${postres.isEmpty()}">Importe el SQL de ejemplo para ver los postres del catálogo.</div>
+    <section class="row g-4 align-items-center mt-5">
+        <div class="col-lg-5"><h2>Un poquito de inspiración</h2><p>La repostería combina paciencia, creatividad y buenos ingredientes.</p><p><strong>Horario:</strong> Lunes a sábado, 9:00 a. m. – 6:00 p. m.</p><p><strong>Ubicación:</strong> San José, Costa Rica.</p></div>
+        <div class="col-lg-7"><div class="ratio ratio-16x9 rounded-4 overflow-hidden"><iframe src="https://www.youtube.com/embed?listType=search&list=decoracion%20de%20pasteles%20reposteria" title="Videos de repostería" allowfullscreen loading="lazy"></iframe></div></div>
+    </section>
+</main>
+</body>
+</html>
